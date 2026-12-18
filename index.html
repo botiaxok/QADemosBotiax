@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOTIAX - AI Chatbot Testing Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #332b52;
+      --bg-darker: #241e3b;
+      --bg-card: rgba(36, 30, 59, 0.75);
+      --border-card: rgba(236, 157, 4, 0.25);
+      --brand-primary: #ec9d04;
+      --brand-secondary: #ffba33;
+      --brand-gradient: linear-gradient(135deg, #ec9d04 0%, #f5b027 100%);
+      --brand-glow: 0 0 25px rgba(236, 157, 4, 0.35);
+      --text-main: #ffffff;
+      --text-muted: #d1cde0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Gradient Background Lights */
+    .bg-light-1 {
+      position: absolute;
+      top: -10vw;
+      left: -10vw;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(236, 157, 4, 0.15) 0%, rgba(51, 43, 82, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-light-2 {
+      position: absolute;
+      top: 400px;
+      right: -10vw;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(51, 43, 82, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #241e3b;
+      font-weight: 700;
+      box-shadow: var(--brand-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(236, 157, 4, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(236, 157, 4, 0.15);
+      border: 1px solid rgba(236, 157, 4, 0.4);
+      border-radius: 100px;
+      color: var(--brand-primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      box-shadow: 0 0 10px var(--brand-primary);
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -1.5px;
+    }
+
+    .text-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    /* Features Section */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin: 80px 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--brand-primary);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(236, 157, 4, 0.15);
+      border: 1px solid rgba(236, 157, 4, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Testing Banner Section */
+    .test-section {
+      background: linear-gradient(180deg, rgba(51, 43, 82, 0) 0%, rgba(36, 30, 59, 0.8) 50%, rgba(51, 43, 82, 0) 100%);
+      padding: 100px 0;
+      margin: 60px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .test-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .test-text {
+      max-width: 500px;
+    }
+
+    .test-text h2 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .test-text p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .mock-chat-preview {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-darker);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 16px;
+    }
+
+    .chat-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .chat-msg {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      max-width: 85%;
+    }
+
+    .chat-msg.bot {
+      border-top-left-radius: 2px;
+      background: rgba(236, 157, 4, 0.15);
+      border: 1px solid rgba(236, 157, 4, 0.3);
+      color: #ffffff;
+    }
+
+    .chat-msg.user {
+      margin-left: auto;
+      border-top-right-radius: 2px;
+      background: var(--brand-primary);
+      color: #241e3b;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Configurator Floating Panel */
+    .config-floating {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 99999;
+    }
+
+    .config-btn {
+      background: var(--bg-darker);
+      border: 1px solid var(--brand-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .config-panel {
+      display: none;
+      position: absolute;
+      bottom: 50px;
+      left: 0;
+      width: 340px;
+      background: var(--bg-darker);
+      border: 1px solid var(--brand-primary);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .config-panel.open {
+      display: block;
+    }
+
+    .config-panel h4 {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: var(--brand-primary);
+    }
+
+    .config-panel textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 12px;
+      height: 95px;
+      font-family: monospace;
+      font-size: 11px;
+      resize: vertical;
+    }
+
+    .config-panel button {
+      width: 100%;
+      padding: 9px;
+      background: var(--brand-gradient);
+      border: none;
+      color: #241e3b;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .config-panel button.btn-reset {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-light-1"></div>
+  <div class="bg-light-2"></div>
+
+  <div class="container">
+    <!-- Navbar -->
+    <nav>
+      <a href="#" class="logo">
+        <!-- SVG Logo de BOTIAX -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="120 155 185 185">
+          <path d="M243.66,328.01c-19.09,7.13-44.19-8.19-59.26-18.1-5.54,5.9-12.99,9.63-20.6,7.09-21.01-7.01-22.67-43.62-21.55-61.91-6.93-1.97-13.41-4.47-16.95-10.51s-2.63-13.14.56-19.04c8.5-15.69,25.36-24.3,41.27-31.44l-1.65-9.13c-1.55-8.6,3.38-16.53,11.65-18.84,19.24-5.36,40.93,8.56,57,19.07l6.05-4.95c6.66-5.45,15.42-4.96,21.74.96,14.7,13.78,15.61,41.29,14.86,60.87l7.55,2.81c9.78,3.64,14.44,13.61,10.82,23.62-6.15,17.04-27.41,28.15-43.2,35.24,3.96,9.53,1.91,20.46-8.28,24.26ZM179.28,189.85c15.19-6.4,37.84-11.33,51.18,1.13l2.78-4.1c-14.05-8.18-33.71-17.43-49.89-14.52-3.2.58-6.7,3-7.73,5.17-5.97,12.52,21.56,39.28,33.46,46.36,6.41-5.61,11.06-12.06,14.52-19.44,2.64-5.64-.75-10.8-6.57-12.86-10.93-3.88-25.06-2.04-36.62.75l-1.13-2.49ZM244.22,194.5c4.82,2.54,16.44,13.08,23,25.93,8.52,16.7-.92,21.29,7.28,21.5.52-13.76-1.79-27.25-7.18-40.23-2.77-6.67-8.97-17.14-16.63-15.72-12.3,2.28-20.38,37.5-18.48,49.57,6.9,3.56,25.76,8.88,29.58,1.53.88-1.69,1.25-5.3.84-7.53-3.41-18.48-16.77-28.76-19.67-33.05l1.26-2ZM142.63,244.85c2.03-18.65,8.59-40.65,26.86-45.28l-.31-3.49c-.05-.59-2.41.76-2.97,1.05-9.26,4.83-18.71,11.37-25.7,19.28-5.36,6.05-12.93,17.84-6.96,24.45,2.04,2.25,6.05,3.88,9.09,4ZM187.59,236.7c-1.9-10.49-5.58-19.22-11.45-26.82-16.18-8.3-29.33,24.17-31.35,35.75,15,1.42,29.09-1.63,42.79-8.94ZM207.05,240.46c-5.5,2.32-6.78,8.3-4.99,12.05,2.49,5.23,7.67,6.95,12.28,5.21,4.88-1.84,6.85-7.41,5.24-11.84-1.73-4.76-7.32-7.63-12.53-5.42ZM263.39,278.5c5.27-8.16,8.74-17.11,10.45-26.49-15.28-.24-28.23,3.64-41.11,10.19,1.54,9.38,5.1,17.85,11.32,24.77,5.84,6.5,15.54-2.58,19.34-8.47ZM252.27,300.97c13-6.29,24.09-15.16,31.65-26.88,2.78-4.3,4.85-9.69,3.43-14.42s-6.81-6.62-11.22-6.61c-1.34,17.01-7.24,39.15-25.47,44.85-.91.28.77,3.46,1.6,3.06ZM174.43,302.07c-.44-.29-1.62-1.05-2.1-1.49-11.59-10.57-27.52-26.16-23.02-43.92-1.2-.4-2.99-.92-4.51-.88.93,22.17,3.44,36.08,14.27,49.14,2.17,2.61,6.13,4.55,9.13,4.02,12.87-2.29,22.06-35.16,21.09-47.88-9.1-4.17-19.23-6.44-28.51-3.49-4.48,1.43-4.48,6.3-3.7,11.37,1.76,11.37,11.74,24.11,19.22,31.13l-1.87,2ZM240.26,308.32c-14.61,6.36-41.52,7.67-52.08-1.98l-1.92,2.34c13.92,7.98,34.18,16.82,50.52,13.38,5.31-1.12,8.88-5.59,7.19-11.19-4.51-14.9-19.53-28.83-33.21-37.2-6.26,4.73-23.58,24.03-11.99,30.79s26.97,3.46,40.58,1.56l.91,2.3Z" fill="#ffffff"/>
+        </svg>
+        <span class="logo-text">BOTIAX</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Características</a></li>
+        <li><a href="#test">Entorno de Test</a></li>
+      </ul>
+      <a href="#" class="btn btn-outline">Documentación</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Entorno de Pruebas de Chatbot Activo
+      </div>
+      <h1>Inteligencia Artificial Conversacional de <span class="text-gradient">Siguiente Generación</span></h1>
+      <p>Página de prueba para la integración del widget de Webchat de BOTIAX. Interactúa con el asistente flotante en la esquina inferior derecha.</p>
+      <div class="hero-actions">
+        <a href="#test" class="btn btn-primary">Probar Interacción</a>
+      </div>
+    </header>
+
+  </div>
+
+  <!-- Extended Content for Scroll Test -->
+  <section id="test" class="test-section">
+    <div class="container">
+      <div class="test-content">
+        <div class="test-text">
+          <h2>Validación de Experiencia de Usuario</h2>
+          <p>Prueba el widget de BOTIAX haciendo scroll por la página para verificar la visibilidad, posición z-index y el rendimiento en navegadores móviles y de escritorio.</p>
+          <button class="btn btn-primary" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">Hacer Scroll al Final ↓</button>
+        </div>
+        <div class="mock-chat-preview">
+          <div class="chat-header">
+            <div class="chat-status"></div>
+            <strong>Simulación del Chatbot</strong>
+          </div>
+          <div class="chat-msg bot">¡Hola! Soy el agente virtual de BOTIAX. ¿En qué puedo ayudarte hoy?</div>
+          <div class="chat-msg user">Hola, quiero probar la integración en esta web.</div>
+          <div class="chat-msg bot">¡Perfecto! El widget de producción está activo en la esquina inferior derecha.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <footer>
+      <p>© 2026 BOTIAX. Entorno de desarrollo y pruebas de Webchat.</p>
+    </footer>
+  </div>
+
+  <!-- Panel de Control Flotante para cambiar Config/Script -->
+  <div class="config-floating">
+    <button class="config-btn" onclick="toggleConfig()">
+      ⚙️ Configurar Widget Botiax
+    </button>
+    <div class="config-panel" id="configPanel">
+      <h4>Cambiar Config o Script</h4>
+      <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Pega el &lt;script&gt; completo de Botiax o el valor de config:</label>
+      <textarea id="scriptInput" placeholder="<script id='_1186_ws_chat' src='...' config='...'></script>"></textarea>
+      
+      <button onclick="saveAndApplyWidget()">Guardar y Aplicar</button>
+      <button class="btn-reset" onclick="resetToDefaultScript()">Restablecer Original</button>
+    </div>
+  </div>
+
+  <!-- Carga del Widget Dinámica de BOTIAX -->
+  <script>
+    const DEFAULT_WIDGET = {
+      id: '_1186_ws_chat',
+      src='https://statics.botiax.com/cgc/webchat/qa/widget.js',
+      config='eyJjb25maWdJZCI6Ii1mMy1sLWFscXZwYzUtLSIsIndzVG9rZW4iOiJDblAwWG54bDFkQTdhVjM2dVpXdzdKT2paeHJMSmd3eE56UGMzWHRIdFkta1AiLCJiYWNrU2VydmVyIjoiaHR0cHM6Ly9iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tIiwid3NTZXJ2ZXIiOiJ3c3M6Ly93cy5iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tL2NoYW5uZWxzIiwiZW5hYmxlUmVjYXB0Y2hhIjp0cnVlfQ=='
+    };
+
+    // Al cargar, inyectar el script activo correspondiente
+    (function() {
+      let widgetData = DEFAULT_WIDGET;
+      const savedData = localStorage.getItem('botiax_widget_data');
+      
+      if (savedData) {
+        try {
+          widgetData = JSON.parse(savedData);
+        } catch (e) {
+          widgetData = DEFAULT_WIDGET;
+        }
+      }
+
+      // Mostrar en el textarea el script actual formateado
+      const textarea = document.getElementById('scriptInput');
+      if (textarea) {
+        textarea.value = `<script id='${widgetData.id}' src='${widgetData.src}' config='${widgetData.config}'><\/script>`;
+      }
+
+      // Crear e insertar la etiqueta script con los atributos requeridos por Botiax
+      const scriptTag = document.createElement('script');
+      scriptTag.id = widgetData.id;
+      scriptTag.src = widgetData.src;
+      scriptTag.setAttribute('config', widgetData.config);
+      document.body.appendChild(scriptTag);
+    })();
+
+    function toggleConfig() {
+      const panel = document.getElementById('configPanel');
+      panel.classList.toggle('open');
+    }
+
+    function saveAndApplyWidget() {
+      const rawInput = document.getElementById('scriptInput').value.trim();
+      if (!rawInput) {
+        alert("Por favor ingresa un script o config válido.");
+        return;
+      }
+
+      let newData = { ...DEFAULT_WIDGET };
+
+      if (rawInput.includes('<script')) {
+        const idMatch = rawInput.match(/id=["']([^"']+)["']/);
+        const srcMatch = rawInput.match(/src=["']([^"']+)["']/);
+        const configMatch = rawInput.match(/config=["']([^"']+)["']/);
+
+        if (idMatch && idMatch[1]) newData.id = idMatch[1];
+        if (srcMatch && srcMatch[1]) newData.src = srcMatch[1];
+        if (configMatch && configMatch[1]) {
+          newData.config = configMatch[1];
+        } else {
+          alert("No se encontró el atributo config='...' en la etiqueta script.");
+          return;
+        }
+      } else {
+        // Si el usuario pegó únicamente el string base64 del atributo config
+        newData.config = rawInput;
+      }
+
+      localStorage.setItem('botiax_widget_data', JSON.stringify(newData));
+      location.reload();
+    }
+
+    function resetToDefaultScript() {
+      localStorage.removeItem('botiax_widget_data');
+      location.reload();
+    }
+  </script>
+</body>
+</html>
