@@ -457,7 +457,7 @@
     <header class="hero">
       <div class="badge">
         <span class="badge-dot"></span>
-        Entorno de Pruebas de Chatbot Activo
+        Entorno de Pruebas de Chatbot Activo (QA)
       </div>
       <h1>Inteligencia Artificial Conversacional de <span class="text-gradient">Siguiente Generación</span></h1>
       <p>Página de prueba para la integración del widget de Webchat de BOTIAX. Interactúa con el asistente flotante en la esquina inferior derecha.</p>
@@ -484,7 +484,7 @@
           </div>
           <div class="chat-msg bot">¡Hola! Soy el agente virtual de BOTIAX. ¿En qué puedo ayudarte hoy?</div>
           <div class="chat-msg user">Hola, quiero probar la integración en esta web.</div>
-          <div class="chat-msg bot">¡Perfecto! El widget de producción está activo en la esquina inferior derecha.</div>
+          <div class="chat-msg bot">¡Perfecto! El widget de QA está activo en la esquina inferior derecha.</div>
         </div>
       </div>
     </div>
@@ -503,7 +503,7 @@
     </button>
     <div class="config-panel" id="configPanel">
       <h4>Cambiar Config o Script</h4>
-      <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Pega el &lt;script&gt; completo de Botiax o el valor de config:</label>
+      <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Pega el <script> completo de Botiax o el valor de config:</label>
       <textarea id="scriptInput" placeholder="<script id='_1186_ws_chat' src='...' config='...'></script>"></textarea>
       
       <button onclick="saveAndApplyWidget()">Guardar y Aplicar</button>
@@ -515,8 +515,8 @@
   <script>
     const DEFAULT_WIDGET = {
       id: '_1186_ws_chat',
-      src='https://statics.botiax.com/cgc/webchat/qa/widget.js',
-      config='eyJjb25maWdJZCI6Ii1mMy1sLWFscXZwYzUtLSIsIndzVG9rZW4iOiJDblAwWG54bDFkQTdhVjM2dVpXdzdKT2paeHJMSmd3eE56UGMzWHRIdFkta1AiLCJiYWNrU2VydmVyIjoiaHR0cHM6Ly9iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tIiwid3NTZXJ2ZXIiOiJ3c3M6Ly93cy5iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tL2NoYW5uZWxzIiwiZW5hYmxlUmVjYXB0Y2hhIjp0cnVlfQ=='
+      src: 'https://statics.botiax.com/cgc/webchat/qa/widget.js',
+      config: 'eyJjb25maWdJZCI6Ii1mMy1sLWFscXZwYzUtLSIsIndzVG9rZW4iOiJDblAwWG54bDFkQTdhVjM2dVpXdzdKT2paeHJMSmd3eE56UGMzWHRIdFkta1AiLCJiYWNrU2VydmVyIjoiaHR0cHM6Ly9iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tIiwid3NTZXJ2ZXIiOiJ3c3M6Ly93cy5iYWNrZW5kLmNnYy5xYS5ib3RpYXguY29tL2NoYW5uZWxzIiwiZW5hYmxlUmVjYXB0Y2hhIjp0cnVlfQ=='
     };
 
     // Al cargar, inyectar el script activo correspondiente
